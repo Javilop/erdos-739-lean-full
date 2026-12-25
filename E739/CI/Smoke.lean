@@ -18,8 +18,8 @@ abbrev bases : List Lean.Name :=
   [``Galvin.Huge.TwoHuge, ``WeakBounds.Forcing.LiftFilter, ``WeakBounds.Forcing.maximal_anti,
    ``Cardinal.GeneralizedContinuumHypothesis, ``Erdos623.L_ZFC]
 
-example := @Galvin.Huge.TwoHuge.gamma_inacc
-example := @WeakBounds.Forcing.lifted_measures
-example := @Cardinal.GeneralizedContinuumHypothesis
+example := @Galvin.Huge.TwoHuge.gamma_inacc.{0}
+example := @WeakBounds.Forcing.lifted_measures.{0}
+example := Cardinal.GeneralizedContinuumHypothesis.{0}
 
 end E739.CI

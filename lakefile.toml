@@ -42,6 +42,14 @@ name = "YesMetaZFC"
 git = "https://github.com/lanxinge/YesMetaZFC"
 rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
 
+# Javilop/lean-forcing-toolkit, BV package (Apache-2.0, Lean 4.36.0; requires the same
+# mathlib and galvin commits): generic pieces such as ForcingToolkit.BV.LargeCardinal (WP-A).
+[[require]]
+name = "ForcingToolkitBV"
+git = "https://github.com/Javilop/lean-forcing-toolkit"
+rev = "13c45a938639d88f9765f73043303199e23bb82e"
+subDir = "ForcingToolkit/BV"
+
 # All modules under E739/ are built; no shared root file to edit.
 # Each work package owns one subdirectory (E739/LargeCardinal, E739/Radin, ...).
 [[lean_lib]]
