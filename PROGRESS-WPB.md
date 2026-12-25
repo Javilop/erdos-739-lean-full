@@ -1,0 +1,65 @@
+# WP-B progress (Radin forcing: T7; B1 generic core, B2 interleaving)
+
+Plan: LEAN-PIECES-PLAN.md §4–§5 (T7). Generic pieces go to `Javilop/lean-forcing-toolkit`,
+`ForcingToolkit/BV/Radin/` (B1); paper-specific code goes to `E739/Radin/` (B2).
+
+| Time (UTC) | Event | Lines | Declarations |
+| --- | --- | --- | --- |
+| 2026-12-25 17:45 | start; plan, paper §7–§9 read; bases (BZ, PL, XC, TauCeti) read through `gh api` | 0 | 0 |
+| 2026-12-25 18:16 | toolkit `Radin/{PrikryType,System,Cond,DirectClosure,Centered,Split,Prikry,Bridge}` (a8b7d48; CI green, 492 declarations audited, 0 violations) | 1661 | 135 |
+| 2026-12-25 18:22 | toolkit `Radin/Bridge`: BZ `Distributes` from the Prikry property (50f59e6) | 1681 | 137 |
+| 2026-12-25 18:25 | `E739/Radin/Interface.lean`: the facts §§8–9 use, in BZ and Mathlib vocabulary | 139 | 9 |
+
+Measured rate: about 1,700 lines in 0.6 h for the Mathlib-level combinatorics (checked locally,
+then in CI). The BZ-level bridges are checked in CI only (about 4 min a run).
+
+## Done (no sorry, standard axioms only; toolkit CI green on a8b7d48)
+- Prikry-type forcings in general (`PrikryType`): direct order, `Decides`, `PrikryAt`,
+  `DecisiveAt`; no new subsets (`mem_iInter_of_dense`) and its small-product-factor version
+  (`reduce_prod`, E Cor. 6.7); Prikry property of products with a small factor; transfer along
+  retracts.
+- Abstract measure systems (`System`): measure sequences with completeness, normality (diagonal
+  intersections), reflection, coherence and the strong-limit bound.
+- Radin forcing `R_u` (`Cond`): conditions as finite point sets with measure-one sets, the
+  extension and direct orders, `nxt` (next point).
+- Direct closure (`DirectClosure`): the direct order below `p` is `κ`-closed for `κ` at most every
+  nontrivial critical cardinal of `p`.
+- Stems (`Centered`): finitely many conditions with one stem have a common direct extension;
+  with WP-A's `CenteredBy.chainBound`, antichains have at most `#stems` elements (`Bridge`).
+- Factorisation at a point (`Split`): `low`, `up`, `glue`, `glue_low_up`, `split`, and the Prikry
+  property through the factorisation (`prikryAt_of_split`).
+- Counting and the reduction (`Prikry`): `#R_x < crit u`; the Prikry property of every `R_v`
+  reduces to the top-only case (`prikryAt_of_top`, induction on the critical cardinal).
+- BZ bridges (`Bridge`): BZ's `refine_many` gives decisiveness from direct closure (discharging
+  `hBaire`); `Distributes` (no new small subsets); Prikry decides BZ `Truth` values;
+  `prikryAt_all_of_top`.
+- `E739/Radin/Interface.lean`: `Facts` (Prikry, direct closure, Cor. 6.7 over a small factor,
+  factorisation `F_u × D_{u,v} × T_v` with Lemma lower) and `Top` (Lemma top, owned by T8).
+
+## Next (in order) and estimates
+1. Top-only case `htop` of the Prikry property (diagonalisation over lower parts by normality,
+   reflection, coherence; E Thm 6.5 / Cummings): 2–4k lines, 6–12 h. **Long pole of B1.**
+2. B2: interleaving with `Col(α^{+4}, β)` (pairs and quadruples, guiding functions `H`, `h`),
+   transfer of the Prikry property and direct closure through the retract lemma: 3–5k lines,
+   10–20 h.
+3. B2: Lemma lower (size `≤ b⁺`, `b`-centred with the class of the last `h`, finitely many
+   classes version): 1–2k lines, 4–8 h.
+4. Discharge `Interface.Facts` for the B2 forcing; add the generic-club facts (E Lemma 6.4) in
+   BZ's name vocabulary once T9 fixes how it reads the generic club.
+Remaining WP-B total: about 6–11k lines, 20–40 h of agent time.
+
+## Blockers and risks
+- E739 does not require the toolkit yet (WP-A owns the lakefile), so `Interface.lean` repeats
+  two one-line definitions (`frameOf`, `CenteredBy`) from the toolkit; they go when it does.
+- The measure systems of B1 are abstract (fields assumed); building them from an extender or a
+  huge embedding (the paper's `w` cut at a repeat point) belongs to WP-A's large-cardinal core
+  and is not yet scheduled.
+- BZ-dependent modules are type-checked locally only against a hand-written signature mock of
+  galvin (no third-party code built locally); CI is their first real check.
+
+## Search record
+`gh search code --language lean` on 25 Dec 2026: `Radin forcing`, `Prikry`, `PrikryProperty`,
+`direct extension`, `measure sequence`, `IsCentered`, `ClosedBelow`: hits only in
+xccElephant/zfc-forcing-lean (Prikry forcing inside a model of ZFC, not reusable externally),
+TauCeti (`Set.IsCentered`, Lean v4.38.0-rc2, not importable), and supercompact-galvin
+(`ClosedBelow`, `refine_many`, reused). Each toolkit module header has its own record.
