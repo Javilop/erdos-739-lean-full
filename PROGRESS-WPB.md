@@ -8,7 +8,8 @@ Plan: LEAN-PIECES-PLAN.md §4–§5 (T7). Generic pieces go to `Javilop/lean-for
 | 2026-12-25 17:45 | start; plan, paper §7–§9 read; bases (BZ, PL, XC, TauCeti) read through `gh api` | 0 | 0 |
 | 2026-12-25 18:16 | toolkit `Radin/{PrikryType,System,Cond,DirectClosure,Centered,Split,Prikry,Bridge}` (a8b7d48; CI green, 492 declarations audited, 0 violations) | 1661 | 135 |
 | 2026-12-25 18:22 | toolkit `Radin/Bridge`: BZ `Distributes` from the Prikry property (50f59e6) | 1681 | 137 |
-| 2026-12-25 18:25 | `E739/Radin/Interface.lean`: the facts §§8–9 use, in BZ and Mathlib vocabulary | 139 | 9 |
+| 2026-12-25 18:25 | `E739/Radin/Interface.lean`: the facts §§8–9 use, in BZ and Mathlib vocabulary (daa5d03) | 139 | 9 |
+| 2026-12-25 18:35 | `Interface.lean` on the toolkit (pinned 13c45a9 by WP-A): duplicates dropped; Cor. 6.7 over a small factor now proved (`Facts.smallFactor`) | 135 | 8 |
 
 Measured rate: about 1,700 lines in 0.6 h for the Mathlib-level combinatorics (checked locally,
 then in CI). The BZ-level bridges are checked in CI only (about 4 min a run).
@@ -33,8 +34,9 @@ then in CI). The BZ-level bridges are checked in CI only (about 4 min a run).
 - BZ bridges (`Bridge`): BZ's `refine_many` gives decisiveness from direct closure (discharging
   `hBaire`); `Distributes` (no new small subsets); Prikry decides BZ `Truth` values;
   `prikryAt_all_of_top`.
-- `E739/Radin/Interface.lean`: `Facts` (Prikry, direct closure, Cor. 6.7 over a small factor,
-  factorisation `F_u × D_{u,v} × T_v` with Lemma lower) and `Top` (Lemma top, owned by T8).
+- `E739/Radin/Interface.lean`: `Facts` (Prikry, direct closure, factorisation
+  `F_u × D_{u,v} × T_v` with Lemma lower) and `Top` (Lemma top, owned by T8); proved from
+  `Facts`: decisiveness, Cor. 6.7 over a small product factor, decision of BZ truth values.
 
 ## Next (in order) and estimates
 1. Top-only case `htop` of the Prikry property (diagonalisation over lower parts by normality,
@@ -49,8 +51,8 @@ then in CI). The BZ-level bridges are checked in CI only (about 4 min a run).
 Remaining WP-B total: about 6–11k lines, 20–40 h of agent time.
 
 ## Blockers and risks
-- E739 does not require the toolkit yet (WP-A owns the lakefile), so `Interface.lean` repeats
-  two one-line definitions (`frameOf`, `CenteredBy`) from the toolkit; they go when it does.
+- E739 pins the toolkit at 13c45a9 (WP-A); later toolkit pieces (e.g. `distributes_of_prikry`,
+  50f59e6) need a pin bump by WP-A before E739 can use them.
 - The measure systems of B1 are abstract (fields assumed); building them from an extender or a
   huge embedding (the paper's `w` cut at a repeat point) belongs to WP-A's large-cardinal core
   and is not yet scheduled.
