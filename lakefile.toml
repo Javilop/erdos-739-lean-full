@@ -1,0 +1,41 @@
+# Erdős #739, full formalisation. Lean 4.36.0, Mathlib fc4f59e.
+# Every dependency is pinned to an exact commit. See NOTICE for licences.
+name = "E739"
+version = "0.1.0"
+defaultTargets = ["E739"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+# Mathlib v4.36.0
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# SerafimBatzoglou/supercompact-galvin (Apache-2.0): Frame/Truth forcing,
+# Easton supports, lifting, collapses, TwoHuge, externally well-founded models.
+[[require]]
+name = "galvin"
+git = "https://github.com/SerafimBatzoglou/supercompact-galvin"
+rev = "e1705c529a4cf256f3156c6047acd2491be9e329"
+
+# google-deepmind/formal-papers, PaperLib at tag v4.36.0 (Apache-2.0).
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+
+# xccElephant/zfc-forcing-lean (Apache-2.0 / MIT headers): Prikry template, collapses.
+[[require]]
+name = "ZFCForcingLean"
+git = "https://github.com/xccElephant/zfc-forcing-lean"
+rev = "4839a99fe7b0afa2ac5d9332e8f09bc7f34e6d0b"
+
+# All modules under E739/ are built; no shared root file to edit.
+# Each work package owns one subdirectory (E739/LargeCardinal, E739/Radin, ...).
+[[lean_lib]]
+name = "E739"
+globs = ["E739.*"]

@@ -1,0 +1,18 @@
+erdos-739-lean-full
+Copyright 2026 Javi Lopez. Licensed under the Apache License, Version 2.0 (LICENSE).
+
+This project imports, and does not copy, the following libraries. Lake fetches
+them at the exact commits pinned in lakefile.toml and lake-manifest.json.
+
+- Mathlib, leanprover-community/mathlib4 @ fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  (Apache-2.0).
+- SerafimBatzoglou/supercompact-galvin @ e1705c529a4cf256f3156c6047acd2491be9e329
+  (code Apache-2.0, paper CC BY 4.0). Includes Flypitch4, with its own notices.
+- google-deepmind/formal-papers (PaperLib) @ 73c76b4ba5589d4214cc55baeacc7d3984d29c86,
+  tag v4.36.0 (Apache-2.0), with its dependencies TauCeti, cslib and cslib-frontier.
+- xccElephant/zfc-forcing-lean @ 4839a99fe7b0afa2ac5d9332e8f09bc7f34e6d0b
+  (LICENSE file Apache-2.0; the file headers read say Apache 2.0; some are reported
+  to say MIT, which is also permissive).
+
+Any vendored file will carry its upstream path, commit and licence in its header
+and be listed here.
