@@ -54,6 +54,7 @@ import YesMetaZFC.SetTheory.Card.Properties.Basic
 import YesMetaZFC.SetTheory.Card.Aleph.Hartogs
 import YesMetaZFC.SetTheory.InnerModel.Recursion.Graph
 import YesMetaZFC.SetTheory.Choice
+import YesMetaZFC.SetTheory.Ord.Natural
 
 namespace E739
 
