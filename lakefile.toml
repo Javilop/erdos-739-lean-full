@@ -47,7 +47,7 @@ rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
 [[require]]
 name = "ForcingToolkitBV"
 git = "https://github.com/Javilop/lean-forcing-toolkit"
-rev = "13c45a938639d88f9765f73043303199e23bb82e"
+rev = "609434118a39f0a79755644a389914f1b937a465"
 subDir = "ForcingToolkit/BV"
 
 # All modules under E739/ are built; no shared root file to edit.

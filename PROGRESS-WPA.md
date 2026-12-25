@@ -10,6 +10,8 @@ Plan: LEAN-PIECES-PLAN.md §4–§5 (T1, T2, T5, T6; toolkit pieces G3, G5).
 | 2026-12-25 18:15 | toolkit `Huge` (G3, T1): huge measures over BZ samples, inaccessibility, `TwoHuge.toHuge` | 94 | 6 |
 | 2026-12-25 18:22 | toolkit `Tower` (G3, T2a/b): almost-huge towers in measure form, `Huge.tower`, derived normal measure | 190 | 12 |
 | 2026-12-25 18:30 | `E739/LargeCardinal/Hypothesis.lean` (T1 adapter): `Hyp` = GCH + huge, for WP-D's `Contract Hyp` | 52 | 3 |
+| 2026-12-25 18:34 | toolkit `TowerLift` (T2 d, consumer half): direct-limit `LiftFilter`/`Factor`, BZ's lemmas re-proved, `TowerLift.forcedCentered_crit`, canonical representative of `κ` | 425 | 22 |
+| 2026-12-25 18:40 | `E739/LargeCardinal/Gap.lean`: `GapLift R κ` (WP-A's interface for Lemma `gap`) and `GapLift.centered`; toolkit pin bumped to 6094341 (includes WP-B's Radin fix 4622705) | 55 | 1 |
 
 Measured rate so far: about 950 lines of Lean in 45 minutes of writing, compiled locally
 against Mathlib fc4f59e and an interface mock of the BZ signatures, then built on real BZ in CI.

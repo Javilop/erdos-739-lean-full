@@ -8,7 +8,7 @@ PINS = {
     "FormalPapers": "73c76b4ba5589d4214cc55baeacc7d3984d29c86",
     "ZFCForcingLean": "4839a99fe7b0afa2ac5d9332e8f09bc7f34e6d0b",
     "YesMetaZFC": "fdf328e5e071457225cbe981b98f7091b7e341b5",
-    "ForcingToolkitBV": "13c45a938639d88f9765f73043303199e23bb82e",
+    "ForcingToolkitBV": "609434118a39f0a79755644a389914f1b937a465",
 }
 
 with open("lake-manifest.json", encoding="utf-8") as f:
