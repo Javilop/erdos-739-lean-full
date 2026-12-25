@@ -1,0 +1,89 @@
+name: WP-D fast build (YesMetaZFC modules only)
+# Builds only the WP-D modules that do not import Mathlib, so that iterations do not
+# wait for the full build. The full build and the axiom audit run in build.yml.
+'on':
+  push:
+    branches: [main]
+    paths:
+      - 'E739/Interfaces.lean'
+      - 'E739/Final/**'
+      - 'E739/Graph/**'
+      - 'lakefile.toml'
+      - '.github/workflows/wpd.yml'
+      - 'ci/wpd-targets.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wpd-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: lake build of the WP-D YesMetaZFC targets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash ci/install-lean.sh
+      - name: Restore dependency checkouts and build products
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            .lake/packages
+            !.lake/packages/mathlib/.lake
+            .lake/build
+          key: lake-wpd-v1-${{ hashFiles('lakefile.toml', 'lean-toolchain') }}-${{ github.run_id }}
+          restore-keys: |
+            lake-wpd-v1-${{ hashFiles('lakefile.toml', 'lean-toolchain') }}-
+            lake-v1-${{ hashFiles('lakefile.toml', 'lean-toolchain', 'lake-manifest.json') }}-
+      - name: Resolve pinned dependencies
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0'
+          mkdir -p logs
+          if [ ! -f lake-manifest.json ]; then lake update 2>&1 | tail -n 40; fi
+          python3 -B ci/pins.py
+      - name: Build YesMetaZFC from source, not from its release archives
+        # YM tags every commit `cache-<sha>` with prebuilt archives, and its lakefile sets
+        # preferReleaseBuild. Removing the local tags makes Lake compile the pinned sources.
+        run: |
+          set -euo pipefail
+          ym=.lake/packages/YesMetaZFC
+          if [ -d "$ym/.git" ]; then
+            git -C "$ym" tag -l | xargs -r git -C "$ym" tag -d > /dev/null
+            echo "YesMetaZFC tags left: $(git -C "$ym" tag -l | wc -l)"
+            git -C "$ym" rev-parse HEAD
+          fi
+      - name: Build the WP-D targets
+        run: |
+          set -euo pipefail
+          targets=$(grep -v '^#' ci/wpd-targets.txt | tr '\n' ' ')
+          echo "targets: $targets"
+          start=$(date +%s)
+          lake build $targets 2>&1 | tee logs/wpd-build.txt
+          echo "build seconds: $(( $(date +%s) - start ))" | tee -a logs/wpd-build.txt
+      - name: Save dependency build products
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: |
+            .lake/packages
+            !.lake/packages/mathlib/.lake
+            .lake/build
+          key: lake-wpd-v1-${{ hashFiles('lakefile.toml', 'lean-toolchain') }}-${{ github.run_id }}
+      - name: No sorry in WP-D modules
+        run: |
+          set -euo pipefail
+          if grep -rnE '(^|[^A-Za-z_.])(sorry|admit)([^A-Za-z_]|$)|^\s*axiom\s' E739/Interfaces.lean E739/Final E739/Graph; then
+            echo 'sorry/admit/axiom found in a WP-D module'; exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: wpd-logs
+          path: logs/*
+          if-no-files-found: warn

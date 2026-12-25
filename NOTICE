@@ -13,6 +13,8 @@ them at the exact commits pinned in lakefile.toml and lake-manifest.json.
 - xccElephant/zfc-forcing-lean @ 4839a99fe7b0afa2ac5d9332e8f09bc7f34e6d0b
   (LICENSE file Apache-2.0; the file headers read say Apache 2.0; some are reported
   to say MIT, which is also permissive).
+- lanxinge/YesMetaZFC @ fdf328e5e071457225cbe981b98f7091b7e341b5 (Apache-2.0, with its
+  own NOTICE). Used by WP-D for set theory inside models of ZFC.
 
 Any vendored file will carry its upstream path, commit and licence in its header
 and be listed here.

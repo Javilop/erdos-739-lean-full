@@ -34,6 +34,14 @@ name = "ZFCForcingLean"
 git = "https://github.com/xccElephant/zfc-forcing-lean"
 rev = "4839a99fe7b0afa2ac5d9332e8f09bc7f34e6d0b"
 
+# lanxinge/YesMetaZFC (Apache-2.0, Lean 4.36.0, no dependencies): set theory inside
+# arbitrary first-order models of ZFC. WP-D uses it for the cut at an inaccessible (T9)
+# and the internal graph half (T10).
+[[require]]
+name = "YesMetaZFC"
+git = "https://github.com/lanxinge/YesMetaZFC"
+rev = "fdf328e5e071457225cbe981b98f7091b7e341b5"
+
 # All modules under E739/ are built; no shared root file to edit.
 # Each work package owns one subdirectory (E739/LargeCardinal, E739/Radin, ...).
 [[lean_lib]]
