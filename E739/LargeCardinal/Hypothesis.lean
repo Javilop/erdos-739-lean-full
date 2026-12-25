@@ -13,6 +13,8 @@ Kanamori, *The Higher Infinite*, Thm 24.8). WP-D's `E739.Contract Hyp`
   SerafimBatzoglou/supercompact-galvin@e1705c5) give `Hyp`.
 * `Hyp.top`: the huge `θ` and its target `Ω` are inaccessible, and `θ` is almost huge with
   target `Ω` (toolkit `Huge.tower`), the input of paper §5 and §6.
+* `HypReflect`: `Hyp` plus the reflection of towers of paper §6 (`Huge.ReflectsTowers`),
+  a stronger hypothesis to use while T2 (c) is open; `HypReflect.hyp`.
 
 ## Search record (25 Dec 2026, before writing)
 * PaperLib v4.36.0 (google-deepmind/formal-papers@73c76b4)
@@ -48,5 +50,17 @@ theorem Hyp.top (h : Hyp.{u}) :
     ∃ θ Ω : Cardinal.{u}, θ < Ω ∧ θ.IsInaccessible ∧ Ω.IsInaccessible ∧ AlmostHuge θ Ω := by
   obtain ⟨_, θ, Ω, ⟨H⟩⟩ := h
   exact ⟨θ, Ω, H.lt, H.kappa_inacc, H.lambda_inacc, H.almostHuge⟩
+
+/-- The hypothesis together with the reflection of almost hugeness used in paper §6
+(Eskew p. 17): a huge cardinal whose derived normal measure contains a set all of whose
+pairs `a < b` have `a` almost huge with target `b`. In ZFC this follows from a huge cardinal
+(WP-A item T2 (c), not yet formalized); until then it can serve as the contract's
+hypothesis, recorded as such. -/
+def HypReflect : Prop :=
+  Cardinal.GeneralizedContinuumHypothesis.{u} ∧
+    ∃ (θ Ω : Cardinal.{u}) (H : Huge θ Ω), H.ReflectsTowers
+
+theorem HypReflect.hyp (h : HypReflect.{u}) : Hyp.{u} :=
+  ⟨h.1, by obtain ⟨θ, Ω, H, -⟩ := h.2; exact ⟨θ, Ω, ⟨H⟩⟩⟩
 
 end E739.LargeCardinal
