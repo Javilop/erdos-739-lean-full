@@ -15,31 +15,42 @@ Plan: LEAN-PIECES-PLAN.md §4–§5 (T1, T2, T5, T6; toolkit pieces G3, G5).
 | 2026-12-25 18:43 | toolkit `TowerIter` (T2 d, two-step part of Eskew 2.9): `IterLift` (the filter `K̂` read through the first lift) and `IterLift.lift` (a tower lift for BZ's `OrderName.iter`); `E29` restated as a tower lift; `E29.of_iter` | 235 | 5 |
 | 2026-12-25 18:50 | toolkit `TowerLos` (T2 shared): pressing down, ordinals and subsets of `j '' δ` represented, `j κ ≤ l` | 147 | 7 |
 | 2026-12-25 18:55 | `Hypothesis.lean`: `HypReflect` (`Hyp` + the reflection of §6) for use while T2 (c) is open; toolkit pin bumped to 926767a (CI green) | 15 | 1 |
+| 2026-12-25 18:57 | toolkit `TowerLos` (ee76362): order isomorphisms and regularity (`CofinalFull`) reflect along samples, both directions | 118 | 4 |
+| 2026-12-25 19:12 | toolkit `CollapsePull` + `TowerSample` (39792cf; T2 d, E 2.9 piece (ii)): pullback of `R(m,l)` conditions along coordinate embeddings, `restrictK : R(m,λ) → R(m,κ)`; samples as embeddings (`samp`, `nice_ae`, regular labels in order-type form, normality for nodes and positions). Paused here on main's request | 704 | 40 |
 
-Measured rate so far: about 1350 lines of Lean in 70 minutes of writing, compiled locally
+Measured rate so far: about 2200 lines of Lean in about 95 minutes of writing (the
+proof-heavy collapse transport runs at about 350 lines/hour). Code is compiled locally
 against Mathlib fc4f59e and an interface mock of the BZ signatures, then built on real BZ in
-CI (toolkit CI green on every push; axiom audit clean).
+CI (toolkit CI green through ee76362; 39792cf pending at pause time; axiom audit clean).
 
-## T2 status and what remains
+## T2 status and what remains (paused 19:12 UTC)
 - (a) towers in measure form: done (`Tower`, `AlmostHuge`).
 - (b) huge ⇒ tower: done (`Huge.tower`, `Huge.normal`).
-- (c) reflection (paper §6, E p. 17): stated (`Huge.ReflectsTowers`, `HypReflect`). The
-  proof is a Łoś argument for the ultrapower by the huge measure: represent the tower of
-  length `l` (an element of `V_{l+3}`) at almost every sample and check each tower axiom.
-  Lean has no ultrapower of `V`, so this needs representations of `V_l`-objects by
-  functions on the samples (by `∈`-induction with a coding of `V_l` into `l`) and Łoś for
-  the formulas used. `TowerLos` has the first layer (ordinals, subsets). Estimate 3k–5k
-  lines.
-- (d) Eskew 2.9. Consumer side done: `TowerLift` ⇒ `LiftHom` ⇒ forced `C(κ)`
-  (`TowerLift.forcedCentered_crit`, `GapLift.centered`). Two-step part done
-  (`IterLift.lift`, `E29.of_iter`). Remaining:
-  (d1) the first factor, `j(R(m,κ)) = R(m,λ)` in representative form (`TowerFactor` from
-  WP-C's `Cond m λ` to representatives of `Cond m κ`): Łoś for positions, labels
-  (regularity) and the counting clauses; 800–1500 lines.
-  (d2) the filter `K̂` (`IterLift`): master conditions for `j '' (K ∩ Q_α)` from directed
-  infima (BZ's `OrderName.generic_master` is the single-ultrafilter analogue), `λ`-cc of
-  `j(Q)` in `M[Ĝ]`, a count of `λ` dense sets, and a recursion of length `λ` of names with
-  closure; 1.5k–3k lines.
+- (c) reflection (paper §6, E p. 17): stated only (`Huge.ReflectsTowers`, `HypReflect`). The
+  proof is a Łoś argument for the ultrapower by the huge measure (represent the length-`l`
+  tower at almost every sample). `TowerLos` has the first layer (pressing down; ordinals,
+  subsets, isomorphisms and regularity are represented). Estimate 3k–5k lines.
+- (d) Eskew 2.9, three pieces:
+  (i) consumer side: done. `TowerLift` ⇒ `LiftHom` ⇒ forced `C(κ)`
+  (`TowerLift.forcedCentered_crit`, `GapLift.centered`); two-step glue `IterLift.lift`,
+  `E29.of_iter`.
+  (ii) first factor `j(R(m,κ)) = R(m,λ)` as a `TowerFactor (frame m κ) (frame m λ) 𝒯 restrictK`:
+  in progress. Done: `CollapsePull` (pullback along `Emb`, counting bounds, `restrictK`) and
+  `TowerSample` (`samp` for nice samples, `nice_ae`, `sampF_inter`/`mem_D_inter`,
+  `diagonal_node`/`diagonal_pos`, `regLabel_iff_cofinalFull`). **Stopped before** module
+  `TowerCollapse`. Next steps, in order:
+  1. `Supp c γ` and the stage of `c` (above the support and above `κ`).
+  2. `pullVal_inter`.
+  3. Łoś for the two counting clauses (`exists_code`: injections into `Iio z` with
+     `ord z < lab t`, closed under almost every sample by `diagonal_node`/`diagonal_pos`).
+  4. `Good`, `repF`, `map`; `mono`; `master` (via `exists_bound` and `ae_subset`).
+  5. `refine`: decode a representative into a condition of `R(m,λ)`. This needs `bounded`,
+     `press`, uniqueness via `pos_injective`, a preimage of positions (`Emb.exists_pos`),
+     and backward Łoś for the counts.
+  Remaining estimate: 700–1100 lines.
+  (iii) the filter `K̂` (`IterLift`): master conditions from directed infima, `λ`-cc of
+  `j(Q)` in `M[Ĝ]`, a count of `λ` dense sets, and a length-`λ` recursion with closure.
+  Estimate 1.5k–3k lines.
 - (e) `D` as `R × C` with `C` `κ`-centered: part of `GapLift`; needs WP-C's Lemma `term`
   and Lemma `center`.
 
