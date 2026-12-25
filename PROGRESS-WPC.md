@@ -29,11 +29,11 @@ Measured rate so far: about 1,530 lines in 0.7 h of Mathlib-only combinatorics. 
   m by the generic root function). Lemma 4.2 is therefore complete except the unused bound
   |R(m,l)| ≥ l.
 - Caveat: `BZ.lean` was typechecked locally only against a hand-written signature mock of
-  galvin (no third-party code built locally); its first real check is the toolkit CI run on
-  47939a6 or later.
+  galvin (no third-party code built locally); toolkit CI run 51828337382 on 47939a6 then built it
+  against the real galvin: green (build, sorry scan, axiom audit).
 
 ## Next (in order) and estimates
-1. Confirm the toolkit CI is green on 47939a6+ (fix any mismatch against galvin's real signatures).
+1. (done: CI green on 47939a6.)
 2. Low iso `{p : Cond m λ // p.Low κ.ord} ≃o Cond m κ`, so the first factor of the product
    projection is literally R(m,κ) (WP-A gap lemma): 250–400 lines, 1–2 h.
 3. Lemma 4.3 (term forcing absorbs R(a,l)) and Lemma 4.4 (centering the old tree) via galvin
