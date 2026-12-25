@@ -39,6 +39,18 @@ jobs:
           if [ ! -f lake-manifest.json ]; then lake update 2>&1 | tail -n 40; fi
           cp lake-manifest.json logs/lake-manifest.json
           python3 -B ci/pins.py
+      - name: Compile dependencies from source (drop release tags used by preferReleaseBuild)
+        run: |
+          set -euo pipefail
+          for d in .lake/packages/*/; do
+            if grep -qsE 'preferReleaseBuild' "${d}lakefile.toml" "${d}lakefile.lean"; then
+              echo "deleting release tags in $d"
+              git -C "$d" tag -l | xargs -r git -C "$d" tag -d > /dev/null
+            fi
+          done
+          if [ -d .lake/packages/YesMetaZFC ]; then
+            git -C .lake/packages/YesMetaZFC tag -l | xargs -r git -C .lake/packages/YesMetaZFC tag -d > /dev/null
+          fi
       - name: Fetch the Mathlib cache
         run: lake exe mathlib/cache get || lake exe cache get
       - name: Build
