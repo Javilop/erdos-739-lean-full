@@ -62,7 +62,33 @@ of 2–4k lines and 6–12 h. The BZ-level bridges are checked in CI only (about
 
 ## Next (in order) and estimates
 1. ~~Top-only case `htop` of the Prikry property~~: done (b6c9e77).
-2. B2: interleaving with `Col(α^{+4}, β)` (pairs and quadruples, guiding functions `H`, `h`),
+2. B2 plan (paused 19:25 UTC; resume here). The forcing is E's `R_w` with
+   `P = Q = Col(α^{+4}, β)`, `π = id`: Cummings' class `R'_u`, whose Prikry property is E Thm 6.5
+   (Cummings 1992, §3.4). It goes to the toolkit as generic "guided Radin forcing" over an abstract
+   interleaving system `P(α, β)`; only the choice of `Col` is paper-specific.
+   - Conditions: B1's `Cond S u lo` (`lo` = the fixed first point `κ₀`) plus, at each trivial
+     point `x`, a collapse condition in `P(pred x, crit x)`; at each nontrivial point `x`, `h_x`
+     (`h_x(y) ∈ P(pred x, crit y)`) and `H_x` (`H_x(y, z) ∈ P(crit y, crit z)`) with
+     `H_x ∈ guide x`. Order: E p. 24, (3a)–(4b).
+   - Reduction to top-only: as in B1 (`prikryAt_of_split`, `prikryAt_prod`). Collapse factors
+     have `≤* = ≤`, so they are trivially Prikry and are small (E Lemma 6.3).
+   - Top-only case: B1's argument (`exists_diag`, `exists_large_of_diag`, `limit_lemma`,
+     `exists_fewer`), with the collapse data carried along. It needs new **guide axioms**, each
+     to be derived from the two-step ultrapower `N₂` and the guiding generic `g`, as the paper
+     does for direct closure in §7:
+     (G1) the guide is a filter modulo `U²`-null sets;
+     (G2) normal diagonal lower bounds (`H(α, β) ≤ H_ℓ(α, β)` for all `ℓ` of rank `< α`, for
+     `U²`-almost all pairs);
+     (G3) reflection of `H ∈ guide x` to `F_x`-almost every nontrivial `w`;
+     (G4) genericity (dense sets met almost everywhere);
+     (G5) a `limit`-type integration for collapse data;
+     (G6) classes `[h]_U ∈ P(a, b)` (for Lemma lower).
+     These are the main risk. Fetch Cummings §3.4 (the author's text timed out on 25 Dec) and
+     check each axiom against it before formalising.
+   - Then: direct closure of the guided forcing (paper §7, with (G2) for `H`), factorisation
+     (E 6.3), Lemma lower (b-centred by stem plus `[h]_U`, using (G1), (G2), (G6)), and
+     discharging `Interface.Facts`.
+3. (Old item 2, kept for the estimate.) B2: interleaving with `Col(α^{+4}, β)` (pairs and quadruples, guiding functions `H`, `h`),
    transfer of the Prikry property and direct closure through the retract lemma: 3–5k lines,
    10–20 h.
 3. B2: Lemma lower (size `≤ b⁺`, `b`-centred with the class of the last `h`, finitely many
@@ -73,6 +99,10 @@ Remaining WP-B total: about 4–7k lines; at the measured rate 3–10 h of agent
 same shape as B1 plus collapse entries and guiding functions, so the B1 proof is the template).
 
 ## Blockers and risks
+- **`MeasureSystem.limit` caveat**: the Prikry property now rests on one more assumed field of
+  the abstract measure system (typed integration, `System.lean`). Its derivation from `j`
+  (`B = j(f)(u ↾ α)`) is checked on paper only. Whoever builds a `MeasureSystem` from the
+  extender must prove `limit` as well as `coherent`, `reflect`, `normal`, `small`.
 - E739 pins the toolkit (WP-A owns the pin; 6094341 includes the correctness fix 4622705).
 - The measure systems of B1 are abstract (fields assumed, now including `limit`); building them
   from an extender or a huge embedding (the paper's `w` cut at a repeat point) belongs to WP-A's large-cardinal core
