@@ -9,20 +9,21 @@ Plan: LEAN-PIECES-PLAN.md §4 (T7) and §5 (WP-B).
 
 The forcing `P` is a Mathlib preorder (smaller is stronger) with a direct order, that is, an
 instance of the toolkit's `ForcingToolkit.Prikry.PrikryType` (Javilop/lean-forcing-toolkit,
-`ForcingToolkit.BV.Radin`, pinned at 13c45a9 by E739's lakefile). Boolean values are
+`ForcingToolkit.BV.Radin`, pinned at 6094341). Boolean values are
 SerafimBatzoglou/supercompact-galvin's (BZ) through the toolkit's `frameOf P`.
 
 The structures are `Prop`-valued obligations taken as hypotheses; nothing is assumed as an axiom.
 
 ## Who discharges what
 
-* `Facts.prikry`: E, Thm 6.5 (Cummings). Generic core done in the toolkit
-  (`ForcingToolkit.Radin.Cond.prikryAt_all_of_top`, 50f59e6) modulo the top-only case `htop`
+* `Facts.prikry`: E, Thm 6.5 (Cummings), with `Decides D q` meaning that the open set `D` is
+  dense below `q` or misses the cone of `q`. Generic core done in the toolkit
+  (`ForcingToolkit.Radin.Cond.prikryAt_all_of_top`, 4622705) modulo the top-only case `htop`
   (WP-B, in progress); B2 transfers it to the interleaved forcing.
 * `Facts.directClosed`: §7 "Direct closure". Generic core: toolkit `Cond.directClosedAt`.
-* `Facts.smallFactor` (E, Cor. 6.7 over a small product factor) is proved here from `prikry`
-  and `directClosed`, by the toolkit's `Prikry.decisiveAt_of_directClosedAt` (BZ `refine_many`)
-  and `Prikry.DecisiveAt.reduce_prod`.
+* `Facts.smallFactor`, `Facts.read` (E, Cor. 6.7, also over a small product factor) are proved
+  here from `prikry` and `directClosed`, by the toolkit's `Prikry.decisiveAt_of_directClosedAt`
+  (BZ `refine_many`), `Prikry.DecisiveAt.reduce_prod` and `Prikry.DecisiveAt.read`.
 * `Facts.factor`: the split at a quadruple (toolkit `Cond.glue_low_up`, `Cond.split`) and
   Lemma lower (centredness by stems: toolkit `Cond.centeredBy_stems`); B2 adds the collapse
   coordinates and the class of the last one-variable function.
@@ -33,12 +34,13 @@ The structures are `Prop`-valued obligations taken as hypotheses; nothing is ass
 
 ## Reuse search record (rule 1), 25 Dec 2026
 
-* BZ e1705c5: `WeakBounds/Truth.lean` (`Frame`, `Truth`, `Distributes`), `WeakBounds/Fusion.lean`
+* BZ e1705c5: `WeakBounds/Truth.lean` (`Frame`, `Truth`, `SubName`, `ground`),
+  `WeakBounds/Names.lean` (`Agrees`), `WeakBounds/Fusion.lean`
   (`ClosedBelow`, `refine_many`), `WeakBounds/Collapse.lean` (`Col t L`, the collapse used for
   `Col(u^{+4}, v)`), `WeakBounds/Preparation.lean` (`KeepsRegular`). BZ has no Prikry or Radin
   forcing, no direct order and no frame built from a Mathlib preorder.
-* Toolkit (Javilop/lean-forcing-toolkit 13c45a9): `PrikryType`, `PrikryAt`, `DecisiveAt`,
-  `DirectClosedAt`, `frameOf`, `decisiveAt_of_directClosedAt`, `reduce_prod` (WP-B) and
+* Toolkit (Javilop/lean-forcing-toolkit 4622705): `PrikryType`, `PrikryAt`, `DecisiveAt`,
+  `DirectClosedAt`, `frameOf`, `decisiveAt_of_directClosedAt`, `reduce_prod`, `read` (WP-B) and
   `ForcingToolkit.BV.CenteredBy` (WP-A), all imported.
 * PaperLib 73c76b4, XC 4839a99 (`Erdos623/Prikry/*`, internal Prikry forcing), Mathlib fc4f59e:
   no Radin forcing and no external Prikry property.
@@ -109,13 +111,21 @@ theorem decisive (h : Facts P start Display) (p : P) : DecisiveAt (plus 2 (2 ^ s
   decisiveAt_of_directClosedAt (h.directClosed p) fun q _ => h.prikry q
 
 /-- **E, Cor. 6.7 over a small product factor** (§7, end of "Direct closure"): for a ground
-forcing `S` and open sets of `P × S` indexed by `I`, with `#(I × S) < (2^a)^{++}`, one direct
-extension `q` of `p` makes membership independent of the `P`-coordinate below `q`. -/
+forcing `S` and open sets `D i` of `P × S`, with `#(I × S) < (2^a)^{++}`, one direct extension
+`q` of `p` decides every section `{r | (r, s) ∈ D i}`; so below `q` an `S`-name for a subset of
+`I` is coded by a ground subset of `I × S`. -/
 theorem smallFactor (h : Facts P start Display) (p : P) {S : Type u} [Preorder S] {I : Type u}
     (hIS : #(I × S) < plus 2 (2 ^ start p)) (D : I → Set (P × S))
     (hlow : ∀ i, IsLowerSet (D i)) :
-    ∃ q, q ≤* p ∧ ∀ i s, ∀ r ≤ q, ((r, s) ∈ D i ↔ (q, s) ∈ D i) :=
+    ∃ q, q ≤* p ∧ ∀ i s, Decides {r | (r, s) ∈ D i} q :=
   DecisiveAt.reduce_prod (h.decisive p) hIS D hlow
+
+/-- **No new subsets** (E, Cor. 6.7): every BZ name for a subset of a set of size
+`< (2^a)^{++}` agrees with a ground subset below a direct extension of `p`. -/
+theorem read (h : Facts P start Display) (p : P) {X : Type u}
+    (hX : #X < plus 2 (2 ^ start p)) (a : SubName (frameOf P) X) :
+    ∃ q, q ≤* p ∧ ∃ s : Set X, Agrees (frameOf P) q a (ground (frameOf P) s) :=
+  DecisiveAt.read (h.decisive p) hX a
 
 /-- Every BZ truth value is decided by a direct extension. -/
 theorem decide_truth (h : Facts P start Display) (p : P) (a : Truth (frameOf P)) :
